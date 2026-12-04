@@ -4,7 +4,7 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
-## ---- fig.height = 5, fig.width = 7-------------------------------------------
+## ----fig.height = 5, fig.width = 7--------------------------------------------
 library(CausalMBSTS)
 
 # Set seed & random data generation
@@ -20,7 +20,7 @@ plot(y = y[,1], x=dates, type="l", col="cadetblue")
 lines(y = y[,2], x = dates, col = "orange")
 abline(v=int.date, col="red")
 
-## ---- fig.height = 3, fig.width = 7-------------------------------------------
+## ----fig.height = 3, fig.width = 7--------------------------------------------
 # Causal effect estimation
 causal.2 <- CausalMBSTS(y, components = c("trend", "cycle"), cycle.period = 75,
                         dates = dates, int.date = int.date, s0.r = 0.01*diag(2),
@@ -35,12 +35,12 @@ plot(causal.2, int.date = int.date, type = "impact")
 # Observed sales vs counterfactual sales plot
 plot(causal.2, int.date = int.date, type = "forecast")
 
-## ---- fig.height = 3, fig.width = 8-------------------------------------------
+## ----fig.height = 3, fig.width = 8--------------------------------------------
 # Posterior predictive checks
 par(mar = c(2,2,2,2)) ; par(mfrow = c(2,4))
 plot(causal.2, int.date = int.date, type = "ppchecks")
 
-## ---- fig.height = 3, fig.width = 8-------------------------------------------
+## ----fig.height = 3, fig.width = 8--------------------------------------------
 # Trace plots
 par(mar = c(2,2,2,2)) ; par(mfrow = c(2,3))
 mcmc <- causal.2$mcmc
@@ -51,7 +51,7 @@ plot(mcmc$Sigma.r[1,1,], type = "l", main = "Variance of trend residuals Y1")
 plot(mcmc$Sigma.r[2,2,], type = "l", main = "Variance of trend residuals Y2")
 plot(mcmc$Sigma.r[1,2,], type = "l", main = "Covariance of trend residuals")
 
-## ---- fig.height = 5, fig.width = 7-------------------------------------------
+## ----fig.height = 5, fig.width = 7--------------------------------------------
 # Set seed & random data generation
 set.seed(1)
 t <- seq(from = 0,to = 4*pi, length.out=222)
